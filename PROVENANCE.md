@@ -1,0 +1,26 @@
+# Sources and scope of the comparison
+
+Statement and normalization checks for the 22 December 2026 draft. The external estimates remain explicit assumptions. We have not audited their full proofs or rerun any external formalization.
+
+## Two distinct inputs
+
+[The author's suggested BibTeX](https://github.com/tkunisky/paley-clique#releases) names **Dmitriy Kunisky** for the [Hexagon preprint hexagon:2612.03978v1](https://hexagonmath.org/pdf/2612.03978v1), 18 December 2026. The repository describes the AI research and formalization workflow. Page numbers below are printed pages, four below the PDF viewer numbers.
+
+- **Theorem 1.3, p. 4.** Any odd prime, one set of size $m\le2\sqrt p$ on the projective line, threshold $3\le j\le m$. The bound is $O(m^6/j^5)$ over the full projective group. Both results here use it. Restriction to a determinant coset costs at most a factor of two in probability. For unrestricted support, Section 6 applies it only to unions of one block and a set of pins. Kunisky compares finite-field bounds of Rudnev and Wheeler, Warren and Wheeler, and Zhi, and cites interpolation methods of Lewko, Miao and Xie, and Le on p. 4 and in Section 4. We use the exact estimate as stated in v1.
+- **Theorem 3.1, p. 19.** Odd prime powers congruent to 1 modulo 4, with each mask nonempty inside a common set of at most $a$ points. Only the real effective support theorem needs this. It uses $p>3$, $a=2$ and the factor $3^{\max(j-2,0)}$ with a constant independent of word length. A fixed-length asymptotic would be insufficient. Kunisky credits the proof posted by AlyciaBHZ in [Omega Institute discussion 1007](https://github.com/the-omega-institute/trureturing-requests/issues/1007), including Codex workers and GPT reviewers, on printed p. 4. The discussion includes a separate outlier argument. Kunisky's Lemma 4.2 and Proposition 5.1 on p. 27 concern the clique frame and positive cell. The paper derives the signed version, varying cells and unrestricted tail in Section 6.
+
+## Earlier work by the same author
+
+The pinned [Robust clique bounds and restricted isometry for Paley graphs of prime order](https://github.com/lyw-ops/paley-robust-cliques/blob/a86575eb19cfe3bba0961883b9e2a52864fc076b/paper/main.pdf) is v0.1.0-rc.2, commit `a86575eb19cfe3bba0961883b9e2a52864fc076b`. The [source](https://github.com/lyw-ops/paley-robust-cliques/blob/a86575eb19cfe3bba0961883b9e2a52864fc076b/paper/main.tex) and PDF were checked at this revision.
+
+- Theorem 3 and Corollary 4, p. 2, give $197/200$ through $1.03\sqrt p$ for the affine compression and full frame respectively. A preliminary project note had $199/200$ on affine supports. The public version supersedes that comparison. The present argument trades explicit distortion and an all-primes range for a larger asymptotic multiplier subject to the incidence hypothesis.
+- Theorem 9, pp. 6–7, gives the affine flat signed estimate for $p\ge17$, $K\ge1/\sqrt2$ and support at most $\min(K\sqrt p,(p+1)/2)$ with squared bound $1-1/(4K^2)+7K/\sqrt p$. It contains the one-set signed polynomial construction behind the preliminary flat estimate F. The general two-set signed Wronskian inequality from the working notes is absent there. Lemma 3 proves the needed version, allowing output signs to be chosen independently even on the intersection. This gives a squared image bound, hence Proposition 4 by applying it to every column.
+- The earlier project argument used a limiting rank-two sign matrix at the endpoint and obtained an unspecified improvement beyond $\sqrt2$. The present version uses Proposition 4 to keep the extreme line unique. The product count and parity comparison now use the explicit multiplier 1.415. The signed overlaps, limiting products, rationality and parity arguments, and the real effective support method draw on earlier AI-assisted research notes. The planar sumset bound is Freiman's dimension lemma as recorded in [Ruzsa, Theorem 1.1](https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.3/ICM2006.3.ocr.pdf#page=921). The manuscript supplies its geometric proof.
+
+## Other restricted isometry results
+
+- [Bandeira, Fickus, Mixon and Wong, arXiv:1202.1234v2](https://arxiv.org/pdf/1202.1234v2), Lemma 22, p. 17, give strict inequality through the row dimension. The distance from one may depend on the frame.
+- [Arian and Yilmaz, arXiv:1911.07428v1](https://arxiv.org/pdf/1911.07428v1), Definition 1, p. 3, and Theorem 2, p. 7, give a $2/\pi$ coefficient for a construction defined with primes congruent to 3 modulo 4. The theorem's opening phrase alone omits that defining restriction. The skew-adjacency argument on p. 5 explains the distinction.
+- [Bandeira, Mixon and Moreira, arXiv:1410.6457v1](https://arxiv.org/pdf/1410.6457v1), Theorem 2.3, p. 3, derive a higher exponent under a power-saving discrepancy hypothesis below square-root scale. [Satake, arXiv:2011.02907v2](https://arxiv.org/pdf/2011.02907v2), Conjecture 7 and Theorem 10, pp. 4–5, give a higher exponent under the two-set Paley character sum conjecture. Neither hypothesis is invoked here.
+
+Searches for Paley frame restricted isometry, fourth moments, sparse spectral gaps and improvements on the coherence bound did not establish priority. The comparison is incomplete. No first-result claim is made.

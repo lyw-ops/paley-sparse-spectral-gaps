@@ -1,0 +1,771 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[osf,largesc]{newpxtext}
+\usepackage{amsmath,amsthm,newpxmath,microtype}
+\usepackage[hmargin=29mm,top=27mm,bottom=26mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{HTML}{184B64}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Sparse spectral gaps for the projective Paley matrix},
+ pdfauthor={Yuwei Lyu},pdfsubject={Working draft, 22 December 2026}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Sparse spectral gaps for the projective Paley matrix}}
+\fancyhead[R]{\small\color{ink}\textsc{Working draft}\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eng}[1]{\mathcal E(#1)}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\arcosh}{arcosh}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Sparse spectral gaps for the projective Paley matrix\par}
+\medskip
+{\large\href{https://github.com/lyw-ops}{Yuwei Lyu}\par}
+\smallskip
+{\small\color{ink}\textsc{Working draft}\quad 22 December 2026}
+\end{center}
+\begin{abstract}
+For primes $p\equiv1\bmod 4$, the normalized projective Paley matrix has
+eigenvalues $\pm1$. Assuming Kunisky's rich-projectivity estimate, we show
+that every principal submatrix of order at most $1.415\sqrt p$ stays a
+uniform distance from both eigenvalues for all sufficiently large $p$.
+The proof combines a fourth trace bound with an arithmetic constraint
+on signed overlaps under projectivities of nonsquare determinant.
+With a further necklace character sum estimate we obtain a gap for
+real vectors of arbitrary support with $\norm v_1^2\le1.209\sqrt p\,\norm v_2^2$.
+Both gap sizes are existential.
+\end{abstract}
+\section{What a small support can see}
+Let $t=\sqrt p$ and let $\chi$ be the quadratic character on $\F$ with
+$\chi(0)=0$. Index $A$ by $\Omega=\F\cup\{\infty\}$ and set
+\[
+ A_{xy}=\chi(x-y)\quad(x,y\in\F),\qquad
+ A_{x\infty}=A_{\infty x}=1\quad(x\in\F),\qquad A_{\infty\infty}=0.
+\]
+Write $U=A/t$, $U_S$ for its compression to $S$, and
+$\eng v=v^*Uv$. For example, on $\{\infty,0,1\}$ every off-diagonal
+entry of $U$ equals $1/t$. The constant vector gives eigenvalue $2/t$
+on this triple, and its orthogonal complement gives $-1/t$.
+In general the row sum bound $\norm{U_S}\le(|S|-1)/t$ loses a uniform
+gap already at $|S|\sim t$. Can varying the signs and magnitudes of
+a vector bring its energy close to either extreme just beyond this size?
+
+\begin{thm}[Sparse vectors]\label{thm:sparse}
+Assume the incidence estimate \eqref{eq:rich} below. There exist $\eta>0$
+and $p_0$ such that for every prime $p\equiv1\bmod4$ with $p\ge p_0$,
+\[
+ |\eng v|\le(1-\eta)\norm v_2^2
+ \qquad(v\in\C^\Omega,\ |\supp v|\le K_0t),\qquad K_0=1.415>\sqrt2.
+\]
+\end{thm}
+\begin{thm}[Effective support]\label{thm:l1}
+Assume \eqref{eq:rich} and the necklace estimate \eqref{eq:neck}.
+For some $\eta'>0$ and all sufficiently large primes $p\equiv1\bmod4$,
+\[
+ |\eng v|\le(1-\eta')\norm v_2^2
+ \qquad(v\in\R^\Omega,\ \norm v_1^2\le1.209t\,\norm v_2^2).
+\]
+\end{thm}
+The second hypothesis permits many tiny coordinates. For example, append
+$p+1-\lfloor t\rfloor$ entries of size $p^{-1}$ to $\lfloor t\rfloor$
+ones. The squared ratio $\norm v_1^2/\norm v_2^2$ is asymptotic to $t$,
+even though every entry is nonzero.
+
+\subsection{Interpretation and comparisons}
+The identity $U^2=I$ follows from the quadratic correlation sum.
+For distinct finite $x,y$, summing $\chi((z-x)/(z-y))$ over
+$z\ne y$ gives $-1$, canceled by the term at infinity. The remaining
+entries follow from $\sum\chi=0$ and the zero diagonal of $A$.
+Thus $I+U$ is the Gram matrix of a unit-column equiangular tight frame
+in dimension $M=(p+1)/2$. Its restricted isometry constant of order $s$
+is $\max_{|S|\le s}\norm{U_S}$. This agrees with the usual Paley frame
+normalization of \cite[\S4]{L}. Indeed, in the unitary Fourier matrix keep
+the zero row and all nonzero square rows, scaling the latter by $\sqrt2$,
+and append the unit vector at row zero. The finite off-diagonal Gram
+entries are $\chi(x-y)G/p$ by substitution, with
+$G=\sum_z\chi(z)e^{2\pi iz/p}$. Here $G$ is real by $\chi(-1)=1$ and
+$|G|^2=p$ by the same correlation sum. If $G=-t$, dilate finite indices
+by a nonsquare. The additional column has inner products $1/t$.
+
+Bandeira, Fickus, Mixon and Wong \cite[Lemma 22, p.~17]{BFMW} give
+$\delta_s<1$ up to $s=M$ for each frame. The distance to one there can
+depend on $p$. Lyu \cite[Theorem 3 and Corollary 4, p.~2]{L} gives
+$197/200$ at $s=\lfloor1.03t\rfloor$ for every eligible prime.
+Theorem~\ref{thm:sparse} increases the multiplier asymptotically under
+an incidence input, with no numerical estimate of $\eta$ or $p_0$.
+Arian and Yilmaz \cite[Definition 1, p.~3 and Theorem 2, p.~7]{AY}
+give the bound $2s/(\pi\sqrt p)$ for their construction. Its defining
+assumption $p\equiv3\bmod4$ gives a skew-symmetric sign matrix.
+
+Under discrepancy or character sum conjectures, Bandeira, Mixon and
+Moreira \cite[Theorem 2.3, p.~3]{BMM} and Satake
+\cite[Conjecture 7 and Theorem 10, pp.~4--5]{S} reach exponents
+strictly above $1/2$ with vanishing distortion. Here the exponent stays
+$1/2$. We make no priority claim.
+
+\paragraph{Inputs and contribution.}
+We take two statements from Kunisky's preprint \cite{K} as hypotheses.
+The first, \cite[Theorem 1.3, p.~4]{K}, says that for any odd prime,
+$S\subseteq\Omega$ of size $m\le2t$ and $3\le j\le m$,
+\begin{equation}\label{eq:rich}
+ \#\{g\in {\rm PGL}_2(\F): |gS\cap S|\ge j\}\ll m^6/j^5
+\end{equation}
+with absolute constant. Kunisky \cite[p.~4 and \S4]{K} compares the
+finite-field incidence work of Rudnev--Wheeler, Warren--Wheeler and Zhi
+and credits interpolation methods of Lewko, Miao--Xie and Le.
+Only Theorem~\ref{thm:l1} uses the second statement,
+\cite[Theorem 3.1, p.~19]{K}. Kunisky \cite[p.~4]{K} credits the proof
+posted by AlyciaBHZ in the Omega Institute discussion \cite{O}, which
+also treats outlier counts.
+
+We use the signed polynomial method of \cite[Theorem 9, pp.~6--7]{L}
+with independent signs on the two sides of an incidence. The resulting
+fourth trace bound makes an extreme direction unique. Signed overlaps
+then force finitely many limiting magnitudes with rational ratios, so
+divisibility and parity can rule them out. The separate effective support
+argument adapts Kunisky's clique frame and outlier estimates
+\cite[Lemma 4.2 and Proposition 5.1, p.~27]{K} to signed vectors,
+all four sign cells and a tail of unrestricted size.
+
+\section{Flat signs and the fourth trace}\label{sec:flat}
+For a set $X$ let $P_X$ be coordinate projection. The following estimate
+controls where the image of a vector with equal nonzero magnitudes can lie.
+\begin{lem}\label{lem:flat}
+Let $X,Y\subseteq\Omega$, $|X|/t\to x>0$, $|Y|/t\to y>0$, and let $a$
+be any real vector with $|a|=\ind_Y$. For fixed $0<L<1$,
+\begin{equation}\label{eq:flat}
+ \limsup\frac{\norm{P_XUa}_2^2}{|Y|}\le 1-L+xyL^2.
+\end{equation}
+For $xy>1/2$ this gives $1-1/(4xy)$ by taking $L=1/(2xy)$.
+\end{lem}
+\begin{proof}
+Dropping infinity from $Y$ changes the normalized image by $o(1)$
+in norm since $U$ is an isometry. Dropping its output coordinate costs
+at most $|Y|/t^2$ in normalized squared norm. Work henceforth on the
+affine line. Put $n=|Y|$, $d=(p-1)/2$,
+$R=\lfloor(1-L)n/2\rfloor$, $\kappa=n-1-R$, $N=d+\kappa$.
+For large $p$ we have $1\le R<n$ and $n-1\le N<p$.
+
+Write $s_b=a_b$ on $Y$ and choose arbitrary signs $e_z$ on $X$,
+independently of $s$ even on $X\cap Y$. Set
+\[
+ \delta_z=\#\{b\in Y\setminus\{z\}:\chi(z-b)\ne e_zs_b\},
+ \quad r_z=(R-\delta_z)_+,\quad m_z=\kappa+\ind_{z\notin Y}.
+\]
+Here $u_+=\max(u,0)$. We prove the two-set inequality
+\begin{equation}\label{eq:w}
+ \sum_{z\in X} r_z(m_z-R+r_z)_+\le R(N-R+1).
+\end{equation}
+The proof extends the signed polynomial argument in \cite[\S5]{L}.
+For $\omega(T)=\prod_{b\in Y}(T-b)$ take the span over $\F$ of
+\[
+ f_j(T)=\sum_{b\in Y}\frac{s_b b^j}{\omega'(b)}(T-b)^N,\qquad 0\le j<R.
+\]
+The highest $n$ coefficient rows of the shifts $(T-b)^N$ form a
+Vandermonde matrix up to nonzero binomial factors. Their independence
+and the Vandermonde in the weights give dimension $R$.
+The Wronskian $W=\det(f_j^{(i)})_{0\le i,j<R}$ is nonzero. Indeed,
+change to a basis of distinct degrees. The leading coefficient is then
+the product of the leading coefficients times the Vandermonde of those
+degrees, since falling factorials are monic. All degrees are below $p$.
+Subtracting $R(R-1)/2$ from the sum of the largest $R$ possible degrees
+gives $\deg W\le R(N-R+1)$.
+
+For $0\le i<m_z$, factor $(z-b)^{N-i}$ in the $i$th derivative into
+$(z-b)^d(z-b)^{\kappa-i}$. Replacing the first factor by $e_zs_b$
+makes the sum zero. Indeed, $j+\kappa-i\le n-2$, and
+$\sum_b P(b)/\omega'(b)=0$ for such degrees by comparing leading
+coefficients in Lagrange interpolation. When $b=z$, the exponent
+$\kappa-i$ is positive. Each exceptional $b$ contributes exactly twice
+its original summand to the difference, in every derivative. Thus modulo
+$(T-z)^{m_z}$ the span has dimension at most $\delta_z$ because it lies
+in the span of those exceptional shifts and the factorials are units.
+
+Choose a basis of distinct orders at $z$ by elimination. At least $r_z$
+orders are $\ge m_z$ by the kernel dimension, so their total together
+with the remaining orders is at least
+$\binom{R-r_z}{2}+r_zm_z+\binom{r_z}{2}$.
+Differentiation subtracts at most $\binom R2$ in each determinant term.
+Summing the resulting nonnegative lower bounds on the orders of $W$
+proves \eqref{eq:w}.
+
+Now choose $e_z$ to agree with the sign of $\sum_b s_b\chi(z-b)$
+(arbitrary at zero) and set $G_z=|\sum_b s_b\chi(z-b)|/n$.
+Then $2\delta_z=n(1-G_z)-\ind_{z\in Y}$. Uniformly in $z$,
+\[
+ r_z(m_z-R+r_z)_+=\tfrac14 n^2(G_z^2-L^2)_++O(n).
+\]
+Since $R(N-R+1)=(1-L)np/4+O(p)$, division by $np/4$
+gives $(n/p)\sum_{z\in X}(G_z^2-L^2)_+\le1-L+o(1)$.
+Adding $n|X|L^2/p$ gives \eqref{eq:flat}.
+\end{proof}
+
+\begin{prop}[Fourth trace]\label{prop:trace}
+If $|S|/t\to K\ge1$ is finite, then
+\[
+ \limsup\tr(U_S^4)\le K^2-\tfrac14.
+\]
+\end{prop}
+\begin{proof}
+For $i\in S$, the vector $a=P_S A\ind_{\{i\}}$ has modulus
+$\ind_{S\setminus\{i\}}$. Apply Lemma~\ref{lem:flat} with $X=S$,
+$Y=S\setminus\{i\}$ and $L=1/(2K^2)$. The resulting estimate holds
+uniformly in $i$ by choosing a worst column at each prime. Hence
+\[
+ \tr(U_S^4)=\sum_{i\in S}\norm{U_S^2\ind_{\{i\}}}_2^2
+ \le\frac{|S|(|S|-1)}{p}\left(1-\frac1{4K^2}+o(1)\right).
+\]
+\end{proof}
+For $|Y|\sim yt$ with $y\ge1$, Cauchy--Schwarz and $X=Y$ in
+Lemma~\ref{lem:flat} give
+\begin{equation}\label{eq:flatRay}
+ \limsup |\eng a|/|Y|\le\sqrt{1-1/(4y^2)}.
+\end{equation}
+This is the projective asymptotic form of \cite[Theorem 9]{L}.
+The trace estimate needs the squared image norm. An inner product
+bound alone would allow two opposite extreme eigenvalues to cancel.
+
+\section{Projectivities and signed matches}
+Take representatives $v_x=(x,1)^{\mathsf T}$ and
+$v_\infty=(1,0)^{\mathsf T}$. A lift of a projectivity $g$ maps $v_i$
+to $\alpha_i v_{gi}$. Set $d_i(g)=\chi(\alpha_i)$ and
+$\epsilon_g=\chi(\det g)$, using the lift for the determinant.
+Taking determinants of pairs gives
+\begin{equation}\label{eq:transport}
+ A_{gi,gj}=\epsilon_g d_i(g)d_j(g)A_{ij}.
+\end{equation}
+A new lift changes all $d_i$ by at most a global sign. The signed
+permutation $D_g$ with $(D_g u)_{gi}=d_i(g)u_i$ preserves magnitudes
+up to permutation and multiplies energy by $\epsilon_g$. Thus we can
+always reverse the orientation of a negative extreme.
+
+\subsection{A second moment}
+Choose $g$ uniformly among projectivities with $\epsilon_g=-1$, with
+one fixed lift per map. The full group acts sharply transitively on
+ordered triples of distinct points. Indeed sending the first two
+to $\infty,0$ leaves a dilation, fixed uniquely by sending the third
+to $1$. The two-point stabilizer has both determinant signs equally
+often, so single images and ordered distinct image pairs are still
+uniform under our choice. The number of maps in this coset is
+$(p+1)p(p-1)/2$.
+
+For complex vectors $u,v$ define a \emph{bilinear} statistic
+$Z_g(u,v)=\sum_i d_i(g)u_i v_{gi}$. Then
+\begin{equation}\label{eq:second}
+ \E |Z_g(u,v)|^2=
+ \frac{\norm u_2^2\norm v_2^2-\eng u\eng v}{p+1}.
+\end{equation}
+The diagonal terms give the first summand. For $i\ne j$ use
+$d_i d_j=-A_{ij}A_{gi,gj}$ and average over the $p(p+1)$ ordered
+image pairs. Symmetry and reality of $A$ give the two Hermitian
+forms, each with factor $t$. In particular the signed sum for $u=v$
+tends to zero in mean square whenever $\norm u_2^2=O(t)$ and the
+absolute Rayleigh quotient tends to one.
+
+\subsection{Why a single match matters}
+For $Y\subseteq\Omega$ write $R_Y=|Y\cap gY|$ and
+$(r)_j=r(r-1)\cdots(r-j+1)$. Under \eqref{eq:rich},
+\begin{equation}\label{eq:tail}
+ \pr(R_Y\ge j)\ll j^{-5}\qquad(|Y|\le2t,\ j\ge3).
+\end{equation}
+In particular the first three powers are uniformly integrable.
+\begin{lem}\label{lem:one}
+If $|Y|/t\to y\in(0,1]$, then $\liminf\pr(R_Y=1)>0$.
+\end{lem}
+\begin{proof}
+Uniformity gives $\E R_Y\to y^2$ and $\E(R_Y)_2\to y^4$.
+Their difference suffices for $y<1$. At $y=1$ let $M_Y$ be the mean of
+$A_{ij}A_{jk}A_{ki}$ over ordered distinct triples in $Y$.
+By \eqref{eq:transport}, exactly pairs of triples with opposite
+products define maps in the chosen coset. Hence
+\[
+ \E(R_Y)_3=\frac{(|Y|)_3^2(1-M_Y^2)}{(p+1)p(p-1)}.
+\]
+Fixing $i$ leaves the signed quadratic form with weights $A_{ij}$ on
+$Y\setminus\{i\}$. Thus \eqref{eq:flatRay} bounds $|M_Y|$ by
+$\sqrt3/2+o(1)$, since $t/(|Y|-2)\to1$.
+If the probability of one match tended to zero on a subsequence, then
+$\E[R_Y(R_Y-2)\ind_{R_Y\ge3}]=\E(R_Y)_2-\E R_Y+\pr(R_Y=1)\to0$.
+This forces $\pr(R_Y\ge3)\to0$ and, by \eqref{eq:tail},
+$\E(R_Y)_3\to0$, contradicting the lower limit $1/4$.
+\end{proof}
+
+\section{From arbitrary magnitudes to finitely many levels}\label{sec:levels}
+Suppose Theorem~\ref{thm:sparse} fails. There are eligible primes tending
+to infinity and supports $S$ of size $m\le K_0t$ with
+$\norm{U_S}\to1$. By the real spectral theorem and \eqref{eq:transport}
+we may choose a real unit eigenvector $w$ of a compression, extended
+by zero, of eigenvalue $\lambda\to1$. The row sum bound and passage
+to a subsequence give $m/t\to K\in[1,K_0]$. Put $f=\sqrt t\, w$.
+The eigenvector equation gives
+\[
+ \norm f_\infty\le\frac{\norm f_1}{\lambda t}
+ \le\frac{\sqrt{m/t}}{\lambda}.
+\]
+After another subsequence the measures
+$t^{-1}\sum_{i\in S}\delta_{|f_i|}$ converge weakly on a compact interval
+to a measure $\sigma$ of mass $K$ and second moment one.
+Let $\nu$ be its restriction to $(0,\infty)$, with mass $0<k\le K$.
+Let $\pi$ be the image of $\nu\otimes\nu$ under multiplication,
+and put $\Lambda=k^2$.
+
+\subsection{Limiting signed products}
+Write $s_i=\operatorname{sign}f_i$ with arbitrary signs at zero.
+For each $i\in S$ with $gi\in S$, record
+\[
+ \bigl(|f_i|,\ |f_{gi}|,\ d_i(g)s_i s_{gi}\bigr).
+\]
+Put these entries in uniformly random order. By \eqref{eq:tail} the
+lengths are tight. On each fixed length the marks lie in a compact
+space, so a diagonal subsequence gives a limiting random list.
+By \eqref{eq:second} applied to $f$ twice, the sum of the signed
+products in this list is zero almost surely. Indeed its second moment
+on each fixed length tends to zero. Discard zero products in the
+limiting list, and denote the remaining length by $N$.
+
+For the positive products $z_i$ in the list, let $\mu_j$ be the
+expected counting measure on ordered $j$-tuples of products from
+distinct positions. We have
+\begin{equation}\label{eq:intensity}
+ \mu_1=\pi,\qquad \mu_2=\pi^{\otimes2},\qquad
+ \mu_3\le2\pi^{\otimes3}.
+\end{equation}
+To see this, first keep all marks including zeros. Continuous test
+functions of up to three pairs of magnitudes pass to the limit by
+\eqref{eq:tail}. For one and two matches the probabilities of each
+prescribed tuple of distinct images are $1/(p+1)$ and $1/((p+1)p)$.
+For three matches the corresponding probability is at most
+$2/((p+1)p(p-1))$ by triple transitivity. Removing repeated sources
+or repeated targets from the empirical product sums costs $O(1/t)$
+after scaling by $t^{-2j}$. This proves the measure statements first
+for the full pairs of marks, with $\sigma\otimes\sigma$ in place of
+$\pi$. Restrict the resulting measures to positive marks and multiply
+each pair. Doing this after passage to the limit accommodates an atom
+at zero and allows Borel tests on exact equalities.
+
+\subsection{Three matches force a finite list of possible values}
+For $\pi$-almost every $z$,
+\begin{equation}\label{eq:partner}
+ 3-\Lambda\le 2\pi(\{z\})+
+ \iint \bigl(\ind_{z=x+y}+\ind_{z=|x-y|}\bigr)\,d\pi(x)\,d\pi(y).
+\end{equation}
+Indeed, count positions in any Borel set $E$ with weight $3-(N-1)$.
+By \eqref{eq:intensity} the expected weighted count is
+$(3-\Lambda)\pi(E)$. Cancellation rules out $N=1$, while $N\ge4$
+contributes nonpositively. At $N=2$ the two products coincide, giving
+at most twice the diagonal pair mass over $E$. At $N=3$ each selected
+product is the sum or absolute difference of the other two. Count
+both orders of the partners and divide by two, canceling the factor
+two in the triple bound. This proves the integrated inequality for
+every $E$, hence \eqref{eq:partner}.
+
+The right side is the mass at $z$ of a finite measure of total mass
+at most $2\Lambda+2\Lambda^2$. Since $3-\Lambda>0$, only finitely
+many products can occur. Let their number be $n$. Summing
+\eqref{eq:partner} and dropping zero differences gives
+\begin{equation}\label{eq:count}
+ n(3-\Lambda)\le 2\Lambda+2\Lambda^2-\sum_z\pi(\{z\})^2.
+\end{equation}
+Put $L_0=K_0^2=2.002225$. First $n\le12$ since
+$13(3-L_0)>2L_0+2L_0^2$. Then the sum of squares is at least
+$\Lambda^2/12$, and $12(3-L_0)>2L_0+(2-1/12)L_0^2$ gives $n\le11$.
+
+Fixing almost any one positive factor shows that $\nu$ also has finite
+support. Write its distinct levels as $0<u_1<\dots<u_d$ with masses
+$c_i>0$. Round each $|f_j|$ to the closest of $0,u_1,\ldots,u_d$,
+retaining the signs. The result is $\sum_i u_i a_i$ with disjoint
+signed indicators $a_i$ on sets $S_i$ of sizes $(c_i+o(1))t$.
+The squared error is $o(t)$ by weak convergence applied to the squared
+distance, and the rounding boundaries carry no limiting mass.
+In particular $\sum_i c_i=k$ and $\sum_i c_i u_i^2=1$.
+
+\section{Integer ratios and the parity obstruction}
+Let $B$ be a subsequential limit of the matrices of $U$ compressed to
+the orthonormal vectors $a_i/\sqrt{|S_i|}$. It is a real symmetric
+contraction, $|B_{ij}|\le\sqrt{c_i c_j}$, and
+$(\sqrt{c_i}u_i)_i$ is a unit eigenvector at $+1$ by the rounding
+estimate. Its line is the only absolute extreme direction.
+Indeed Proposition~\ref{prop:trace} gives
+\[
+ \tr(B^4)\le K^2-1/4\le K_0^2-1/4<2.
+\]
+For the first inequality, compression by isometries cannot increase
+any singular value, by the min--max principle. This is where the
+fourth trace permits the explicit multiplier above $\sqrt2$.
+
+\subsection{Why the ratios are rational}
+Take $a(X)=\sum_i X_i a_i$ and the integer quadratic
+$Q_g(X)=Z_g(a(X),a(X))$. Its coefficient vector has $\ell_1$ norm
+at most $R_S$. By \eqref{eq:tail} it has a subsequential limiting
+law on the integer lattice with convergence of all second moments.
+Call the limiting random polynomial $Q$. For any $X\in\C^d$, put
+$z_i=\sqrt{c_i}X_i$. Since $t^2/(p+1)\to1$, \eqref{eq:second} gives
+\begin{equation}\label{eq:poly}
+ \E |Q(X)|^2=\norm z_2^4-(z^*Bz)^2.
+\end{equation}
+Equality to zero requires $z$ to lie on the unique extreme line.
+Thus the common \emph{complex} zeros of all positive-probability
+polynomials form precisely the line spanned by $u=(u_i)_i$.
+
+Normalize by $u_1$. If a ratio were transcendental, include it in a
+transcendence basis chosen from the ratios over $\mathbb Q$.
+Translate it by one and fix the other basis elements. This field
+embedding extends to the remaining algebraic generators one at a time
+by taking roots in $\C$. If instead all ratios are algebraic and one
+is irrational, first map that ratio to a different conjugate, possible
+by separability, and extend as before. Either operation would produce
+a different normalized common zero of the integer polynomials.
+Thus $u$ is proportional to a primitive positive integer vector $h$.
+
+\subsection{Counting the levels}
+For any prime $\ell$, take $Y=\bigcup_{\ell\nmid h_i} S_i$.
+Primitivity gives $|Y|/t\to y>0$. By \eqref{eq:poly} and convergence
+on the discrete coefficient space, $\pr(Q_g(h)\ne0)\to0$.
+A single match from $Y$ to $Y$ would be nonzero modulo $\ell$,
+with every other term divisible by $\ell$. Lemma~\ref{lem:one}
+therefore forces $y>1$, or
+\begin{equation}\label{eq:div}
+ \sum_{\ell\mid h_i} c_i<l,\qquad l=k-1.
+\end{equation}
+In particular $k>1$. One level is impossible by \eqref{eq:flatRay}.
+Write $H=h_d\ge2$. The last row of the eigenvector equation gives
+$H\le\sum_i c_i h_i$. By \eqref{eq:div} every level larger than one
+has mass $<l$. If level one has mass $c$, bounding all other levels
+except the largest by $H-1$ gives
+\[
+ H\le c+(k-c)(H-1)+l,\qquad c(H-2)\le lH-1.
+\]
+Since $l\le0.415<1/2$, this excludes $H=2$ in this case and gives
+$c<l$ for $H>2$. Thus all masses are at most $l$ and $d\ge4$,
+as $3l<k$.
+
+Place the $h_i$ at their vectors of prime exponents. If they lay on an
+affine line, a nonconstant prime coordinate would separate all the
+points. Its unique minimum would be zero by primitivity, giving that
+level mass $>1$ by \eqref{eq:div}. This is impossible. For affine
+dimension at least two there are at least $3d-3$ distinct pair sums,
+hence as many products. This is the planar case of Freiman's dimension
+lemma \cite[Theorem 1.1]{R} after projection. For completeness, project
+generically to the plane preserving distinctness and a noncollinear
+triple. Triangulate the convex hull with all points as vertices,
+inserting any point on an edge by splitting the adjacent triangles.
+With $b$ boundary vertices, Euler's formula gives $3d-3-b\ge2d-3$
+edges. Their midpoints are distinct from each other and the vertices.
+Doubling all these points gives the asserted pair sums.
+
+Since $n\le11$, we obtain $d=4$. Any two levels have combined mass
+at least $k-2l=2-k>l$, so the four integers are pairwise coprime.
+All ten unordered products including squares are distinct by unique
+factorization, even if one level equals one.
+
+\subsection{The six odd products}
+Rescale $\pi$ to the integer products $h_i h_j$, which preserves
+\eqref{eq:partner}. If all levels were odd the integral there would
+vanish at every product, contradicting $10(3-\Lambda)>2\Lambda$.
+Exactly one level is even. Let $O$ be the mass of the six odd products.
+Sum \eqref{eq:partner} over these products. For an odd output the two
+inputs have opposite parity, giving at most $4O(\Lambda-O)$ in the
+integral, counting both orders and both possible outputs.
+
+There is a loss whenever the two input products use all four indices.
+Then they are coprime. Their sum and absolute difference are each
+coprime to all four levels, so the only possible output in the list
+is one, and their sum exceeds one. These ordered choices have mass
+$24c_1c_2c_3c_4$ and always have opposite parity. Consequently
+\[
+ 24\prod_{i=1}^4 c_i
+ \le 2O+4O(\Lambda-O)-6(3-\Lambda)
+ \le \frac{(2+4L_0)^2}{16}-6(3-L_0)<0.28.
+\]
+Yet $1/3\le l\le0.415$, and four masses summing to $1+l$ with cap
+$l$ have product at least $l^3(1-2l)$. Indeed no coordinate can
+vanish, and the concave sum of logarithms takes a minimum at a
+vertex, with three caps attained. This lower bound has its minimum
+at an endpoint of the interval, since its derivative changes from
+positive to negative at $3/8$. At both endpoints $24l^3(1-2l)>0.29$.
+The contradiction proves Theorem~\ref{thm:sparse}.
+
+\section{The extra input for effective support}
+We now prove Theorem~\ref{thm:l1} independently of the finite-level
+argument. Set $h=\sqrt3/2$. Take the following specialization of
+Kunisky \cite[Theorem 3.1, p.~19]{K}. For $j\ge1$ choose nonempty
+subsets $Z_i\subseteq\{0,1\}$ and put
+$D_i(x)=\prod_{z\in Z_i}\chi(x-z)$. With $x_{j+1}=x_1$, assume
+\begin{equation}\label{eq:neck}
+ \left|\sum_{x_1,\ldots,x_j\in\F}
+ \prod_{i=1}^j D_i(x_i)\chi(x_{i+1}-x_i)\right|
+ \le C\,3^{\max(j-2,0)}p^{(j+1)/2}.
+\end{equation}
+The constant must be independent of $j$ and the masks. The cited
+statement allows an odd prime power $q\equiv1\bmod4$ and masks drawn
+from a common set of at most $a$ points, with base $a+1$ and constant
+$C_a$. We only use $a=2$ and primes $p>3$.
+
+\subsection{Four cells}
+For $\alpha,\beta\in\{\pm1\}$, let $P$ project onto the points outside
+$\infty,0,1$ with $\chi(x)=\alpha$ and $\chi(x-1)=\beta$.
+Write $X=PUP$ on this cell. For fixed $h<H<1$,
+\begin{equation}\label{eq:rank}
+ \operatorname{rank}\ind_{\{|X|\ge H\}}
+ \ll_H p^{1-\arcosh(H/h)/(3\log 3)}.
+\end{equation}
+We detail the extension of the positive-cell proof in
+\cite[Proposition 5.1, p.~27]{K} because the other signs will vary.
+
+The cell has size $n=p/4+O(1)$ by quadratic correlation. For even $j$
+and $M=U(4P-I)$,
+\[
+ \tr M^j=2\cdot3^{j/2}\sum_{\lambda\in\operatorname{spec}X} T_j(\lambda/h)
+ +p+1-2n,
+\]
+where $T_j$ is the first-kind Chebyshev polynomial.
+Indeed, for a unit eigenvector $e$ with $|\lambda|<1$, use the plane
+spanned by $e$ and $(Ue-\lambda e)/\sqrt{1-\lambda^2}$.
+On it $M$ has trace $4\lambda$ and determinant $3$, giving the
+displayed Chebyshev contribution by the quadratic recurrence.
+Orthonormal eigenvectors give orthogonal planes. An endpoint line
+has trace contribution $3^j$ instead of $3^j+1$, compensated by one
+extra dimension on the remaining space, where $M=-U$.
+
+Off the three omitted points, $4P-I$ is the sum of the three masks
+$\alpha\chi(x),\beta\chi(x-1),\alpha\beta\chi(x)\chi(x-1)$.
+Extend them at each omitted point by three signs summing to $-1$.
+In each of the $3^j$ words for $M^j$, replace each factor by its
+affine version padded by zeros, using the original affine masks.
+The change per factor is supported in one row and at most three
+columns. Both versions are contractions, so telescoping costs at
+most $8j$ in trace per word. By \eqref{eq:neck}, division by $t^j$
+in the affine trace gives a bound $O(3^j t)$ per word. It follows that
+\[
+ \sum_{\lambda\in\operatorname{spec}X}(1+T_j(\lambda/h))
+ \ll p+(3\sqrt3)^j t.
+\]
+Each summand is nonnegative. Choose the largest even $j$ at most
+$\log p/(3\log3)$, making the right side $O(p)$.
+For $|\lambda|\ge H$ the summand is at least
+$\tfrac12\exp(j\arcosh(H/h))$, proving \eqref{eq:rank}.
+
+\subsection{Random triples and vectors of unbounded support}
+Fix signs $s_i$ on $\Omega$. Choose an ordered triple $T$ of distinct
+points uniformly from a set $B$ with $|B|\asymp t$ and $|B|\le t$.
+In original coordinates let $P_T$ project onto the points $x$ outside
+the triple for which the three values $s_i A_{ix}s_x$, $i\in T$,
+are equal. Let $g_T$ send the triple in order to $(\infty,0,1)$.
+By \eqref{eq:transport} the common factor depending on $x$ cancels
+in the comparisons, and the row at infinity is constant off the
+triple. Thus $D_{g_T}P_T D_{g_T}^*$ is one of the four cell projections.
+
+We claim that for real unit $w$ with $\norm w_1=O(\sqrt t)$ and
+$\norm w_\infty=O(1/\sqrt t)$,
+\begin{equation}\label{eq:frame}
+ \E\eng{P_Tw}\le h\E\norm{P_Tw}_2^2+o(1).
+\end{equation}
+First take any restriction $v$ of $w$ to at most $\lfloor t\rfloor$
+coordinates. Put $S=B\cup\supp v$, $v_T=D_{g_T}v$ and
+$R=\E v_Tv_T^*$. Adapting \cite[Lemma 4.2, p.~27]{K}, we have
+\[
+ \tr R^2=\E_{T,T'}|\langle v_T,v_{T'}\rangle|^2
+ \ll t^{-8}\sum_g (r_g)_3 r_g^2\ll\frac{\log p}{p},
+ \qquad r_g=|gS\cap S|.
+\]
+Indeed for $g=g_{T'}^{-1}g_T$ the inner product is $O(r_g/t)$, the
+pair probability is $O(t^{-6})$, and there are at most $(r_g)_3$ such
+pairs since $T'=gT$. Sum over dyadic ranges by \eqref{eq:rich}, valid
+since $|S|\le2t$. For any fixed chart projection $E$ of rank
+$O(p^{1-\gamma})$, $\gamma>0$, trace Cauchy--Schwarz gives
+$\E\norm{Ev_T}_2^2\le\sqrt{\operatorname{rank}(E)\tr R^2}=o(1)$.
+
+Order $w$ by decreasing modulus and split into consecutive blocks of
+$\lfloor t\rfloor$ entries. For any fixed number $J$ of blocks, the
+same $o(1)$ estimate holds for their sum by Cauchy--Schwarz. The
+remaining squared norm is at most $\norm w_1^2/(J\lfloor t\rfloor)$
+by monotonicity. Letting $p$ grow before $J$ proves the projection
+estimate for the entire vector. Sum over the four exceptional
+projections in \eqref{eq:rank}. They include both tails, so either
+determinant sign is allowed. The complementary spectrum costs at most
+$H\E\norm{P_Tw}_2^2$. Send $H$ down to $h$ to obtain \eqref{eq:frame}.
+By contraction this estimate persists for vectors within $o(1)$ in
+$\ell_2$ of this class, with the same $B$ and signs.
+
+\section{Thinning and agreement}
+Suppose Theorem~\ref{thm:l1} fails. Use \eqref{eq:transport} to take
+real unit vectors $w$ with $\eng w\to1$, and put $L=\norm w_1$.
+Since $\eng w\le L^2/t$, pass to $L^2/t\to a\in[1,1.209]$ and set
+$b=1/a$. Use the original weights throughout,
+\[
+ d_i=t|w_i|/L,\qquad \mu_i=|w_i|/L,\qquad s_i=\operatorname{sign}w_i
+\]
+with arbitrary signs at zero. We have $\norm{Uw-w}_2^2=2(1-\eng w)=o(1)$
+and $\norm{Uw}_\infty\le L/t$. Clipping $w$ at magnitude $L/t$
+therefore costs $o(1)$ in $\ell_2$ and after normalization gives the
+hypotheses for \eqref{eq:frame}. For each fixed $\eps>0$ the entire
+squared mass with $d_i>1+\eps$ is $o(1)$, since there the residual
+is at least $\eps|w_i|/(1+\eps)$.
+
+Take a weak subsequential limit of the laws of $d_i$ under $\mu$.
+It is supported on $[0,1]$ and has mean $b$, because
+$d_i\mu_i=tw_i^2/L^2$ also controls the first moment in the tail.
+Let $D\in[b,1]$ be its essential supremum. For each fixed $\eps>0$,
+the region $d_i>D+\eps$ has both $\mu$-mass and squared $w$-mass
+$o(1)$ by weak convergence and the preceding tail bound.
+
+\paragraph{A constraint from thinning.}
+Set $z_i=s_i\min(d_i/D,1)$. The difference from $tw/(LD)$ has
+$\ell_2$ norm $o(\sqrt t)$ and $\ell_1$ norm $o(t)$. Above $D+\eps$
+use the two tail estimates, and between $D$ and $D+\eps$ use the
+relative loss at most $\eps/D$ before sending $\eps$ to zero. Hence
+$\norm z_1/t\to1/D$ and $\eng z/t\to b/D^2$.
+Independently retain $s_i$ with probability $|z_i|$, setting the
+remaining coordinates to zero. The resulting vector has expected
+energy $\eng z$ since the diagonal vanishes. Its support size divided
+by $t$ tends in mean square to $1/D$, since the count has variance
+at most $\norm z_1$. Use \eqref{eq:flatRay} on typical counts with
+ratio tending to $1/D$ (uniformly by taking a worst sequence).
+For example one can allow deviation $t^{-1/4}$ from the expected
+ratio. On the complement the expected absolute energy divided by
+$t$ tends to zero by contraction and Cauchy--Schwarz. Thus
+\begin{equation}\label{eq:thin}
+ b\le D\sqrt{1-D^2/4}.
+\end{equation}
+
+\paragraph{A constraint from large coordinates.}
+For $0<\eps<D/2$, take $B$ of size $\asymp_\eps t$ and at most $t$
+such that every $i\in B$ satisfies
+\[
+ d_i>D-\eps,\qquad
+ \sum_x\mu_x s_i A_{ix}s_x\ge D-2\eps.
+\]
+Indeed the open band $(D-\eps,D+\eps)$ has positive limiting lower
+probability and each atom of $\mu$ there is $O(1/t)$. The sum equals
+$(t/L)s_i(Uw)_i$, so failure inside the band costs at least
+$\eps^2 L^2/t^2$ per point in squared residual. Only $o(t)$ points fail.
+
+For $T$ as in \eqref{eq:frame} let $H_T=I-P_T$, and let $q_T$ and
+$r_T$ be the $\mu$-mass and squared $w$-mass of its coordinate set.
+The three points of $T$ contribute $o(1)$ uniformly, since
+$\norm w_\infty=o(1)$ by comparison with $Uw$. Disagreement requires
+at least one negative incidence outside $T$, so a union bound gives
+$q_T\le3(1-D+2\eps)/2+o(1)$. We also have
+\[
+ \E q_T\le\tfrac34(1-(D-2\eps)^2)+o(1),
+ \qquad r_T\le(a+o(1))(D+\eps)q_T+o(1).
+\]
+Indeed sample independently first, at cost $O(1/|B|)$ for repetitions.
+For fixed $x$ write $m_x$ for the mean of $s_i A_{ix}s_x$ over $B$.
+Three independent binary signs of mean $m_x$ disagree with probability
+$3(1-m_x^2)/4$, up to $O(1/|B|)$ for the possible zero at $i=x$.
+Use Jensen and $\sum_x\mu_xm_x\ge D-2\eps$. The second bound follows
+from $w_i^2=(L^2/t)d_i\mu_i$ and the negligible high tail.
+
+Expanding $P_T=I-H_T$ and using the residual uniformly in $T$ gives
+\[
+ \eng{P_Tw}=1-2r_T+\eng{H_Tw}+o(1)
+ \ge 1-2r_T-(a+o(1))q_T^2+o(1)
+\]
+by the entry bound. Compare with \eqref{eq:frame}, use
+$\E q_T^2\le(\sup_T q_T)\E q_T$ and send $\eps$ to zero. We get
+\begin{equation}\label{eq:cell}
+ b(1-h)\le\bigl((2-h)D+3(1-D)/2\bigr)\,3(1-D^2)/4.
+\end{equation}
+For $D\le0.935$ the increasing right side of \eqref{eq:thin}
+gives $b<0.827$ by squaring. For $D\ge0.935$ both factors on the
+right of \eqref{eq:cell} decrease, giving $b<0.816$ by
+$0.86602<h<0.86603$ (the bound on $b$ increases with $h$).
+Both contradict $b\ge1000/1209>0.827$. This proves
+Theorem~\ref{thm:l1}.
+
+\section{Limits of the argument}
+For $q=r^2$ with $r$ an odd prime power, each nonzero subfield
+element is a square in $\mathbb F_q$. On the $r+1$ points of the
+projective subline, the normalized matrix has every off-diagonal
+entry equal to $1/r$. Its constant unit vector has energy exactly one.
+The subline has at least $(r+1)r(r-1)$ stabilizers, contradicting the
+analogue of \eqref{eq:rich} at full overlap, as observed in
+\cite[p.~4]{K}. The Wronskian proof also requires a degree bound in
+the characteristic. The square example violates both conclusions
+as $r$ grows.
+
+For arbitrary vectors on $2t$ points the coefficient $3-\Lambda$
+in \eqref{eq:partner} can be nonpositive. Four matches impose equality
+of cross-ratios, so the triple argument supplies no corresponding
+fourfold domination. Neither theorem controls general diffuse vectors
+or proves a bound for the localized Lov\'asz theta problem.
+
+\paragraph{Status and credit.}
+AI systems contributed mathematical arguments, source comparisons,
+preliminary checks and drafting. Human review is pending. The external
+estimates are used as stated, without independent verification of their
+proofs or formalizations. \textcopyright\ 2026
+\href{https://github.com/lyw-ops}{Yuwei Lyu}.
+The \href{https://github.com/lyw-ops/paley-sparse-spectral-gaps}{project}
+is the intended home of this manuscript and its \LaTeX{} source,
+licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{AY}
+Arman Arian and \"Ozg\"ur Yilmaz.
+\emph{RIP constants for deterministic compressed sensing matrices---beyond
+Gershgorin}. \arx{1911.07428v1}, 2019.
+
+\bibitem{BFMW}
+Afonso S. Bandeira, Matthew Fickus, Dustin G. Mixon and Percy Wong.
+\emph{The road to deterministic matrices with the restricted isometry property}.
+\arx{1202.1234v2}, 2012.
+
+\bibitem{BMM}
+Afonso S. Bandeira, Dustin G. Mixon and Joel Moreira.
+\emph{A conditional construction of restricted isometries}.
+\arx{1410.6457v1}, 2014.
+
+\bibitem{K}
+Dmitriy Kunisky.
+\emph{The clique number of the Paley graph of sufficiently large prime
+order $p$ is at most $0.583\sqrt p$}.
+\href{https://hexagonmath.org/pdf/2612.03978v1}{Hexagon preprint
+\texttt{hexagon:2612.03978v1}}, 18 December 2026.
+\href{https://github.com/tkunisky/paley-clique/tree/v1}{Version and author credit}.
+
+\bibitem{L}
+Yuwei Lyu.
+\emph{Robust clique bounds and restricted isometry for Paley graphs of prime order}.
+\href{https://github.com/lyw-ops/paley-robust-cliques/blob/a86575eb19cfe3bba0961883b9e2a52864fc076b/paper/main.pdf}{Working draft v0.1.0-rc.2},
+14 December 2026.
+
+\bibitem{O}
+AlyciaBHZ. \emph{Kunisky two-anchor necklace character sums beyond degree four}.
+\href{https://github.com/the-omega-institute/trureturing-requests/issues/1007}{The Omega Institute, discussion 1007},
+December 2026. See the sections on arbitrary length and spectral outliers.
+
+\bibitem{R}
+Imre Z. Ruzsa.
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.3/ICM2006.3.ocr.pdf\#page=921}{\emph{Additive combinatorics and geometry of numbers}}.
+Proceedings of the International Congress of Mathematicians, Madrid,
+vol.~III, 2006. Theorem 1.1 attributes the dimension bound to Freiman.
+
+\bibitem{S}
+Shohei Satake. \emph{On the restricted isometry property of the Paley matrix}.
+\arx{2011.02907v2}, 2020.
+\end{thebibliography}
+\end{document}
