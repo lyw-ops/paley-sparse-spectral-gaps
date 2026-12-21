@@ -2,7 +2,7 @@
 
 [Yuwei Lyu](https://github.com/lyw-ops) · Working draft · 22 December 2026
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Source comparisons](PROVENANCE.md) · [Review notes](REVIEW.md)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Source comparisons](PROVENANCE.md) · [Review notes](REVIEW.md) · [How to cite](#how-to-cite)
 
 For sufficiently large primes $p$ congruent to 1 modulo 4, let $U$ be the symmetric Paley conference matrix on the projective line divided by $\sqrt p$. Its spectrum is $\{-1,1\}$. The paper gives two conditional bounds away from both endpoints.
 
@@ -23,6 +23,26 @@ make check
 ```
 
 This rebuilds into `build/` with fixed timestamps, runs exact comparisons in [checks.py](checks.py), and compares the PDF byte for byte with the saved copy. Font or package revisions may change bytes. Use `make pdf` to replace the saved PDF when intentionally rebuilding. The embedded bibliography needs no network access. No finite search is used to infer either asymptotic claim.
+
+## Review scope
+
+The [22 December manuscript](https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf) received a two-stage independent AI review and a separate technical replay. The [reviewed files](https://github.com/lyw-ops/paley-sparse-spectral-gaps/tree/55973944f35d2193419be754bcc82bf0080ffd59) are preserved at revision `5597394`. The review compared the two assumptions with the statements in Kunisky’s preprint. It did not independently verify their proofs. The spectral gaps remain conditional. The [source comparison](PROVENANCE.md) records the overlap with earlier work. Priority remains unresolved and human review is pending.
+
+## How to cite
+
+Yuwei Lyu. *Sparse spectral gaps for the projective Paley matrix*. Working draft, 22 December 2026.
+
+[BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+
+```bibtex
+@unpublished{lyu2026spectral,
+  author = {Lyu, Yuwei},
+  title = {Sparse spectral gaps for the projective {Paley} matrix},
+  year = {2026},
+  note = {Working draft, 22 December},
+  url = {https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf}
+}
+```
 
 ## Terms
 

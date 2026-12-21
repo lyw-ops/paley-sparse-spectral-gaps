@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the working draft using the preferred citation below."
+title: "Sparse spectral gaps for the projective Paley matrix"
+authors:
+  - family-names: Lyu
+    given-names: Yuwei
+repository-code: "https://github.com/lyw-ops/paley-sparse-spectral-gaps"
+license-url: "https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/LICENSE"
+preferred-citation:
+  type: unpublished
+  title: "Sparse spectral gaps for the projective Paley matrix"
+  authors:
+    - family-names: Lyu
+      given-names: Yuwei
+  year: 2026
+  notes: "Working draft, 22 December 2026"
+  license: CC-BY-4.0
+  url: "https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf"
+  repository-code: "https://github.com/lyw-ops/paley-sparse-spectral-gaps"
