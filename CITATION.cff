@@ -6,6 +6,13 @@ authors:
     given-names: Yuwei
 repository-code: "https://github.com/lyw-ops/paley-sparse-spectral-gaps"
 license-url: "https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/LICENSE"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25588363
+    description: "Zenodo record of the working draft PDF, 22 December 2026"
+  - type: url
+    value: "https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf"
+    description: "The same PDF in this repository at the reviewed revision 5597394"
 preferred-citation:
   type: unpublished
   title: "Sparse spectral gaps for the projective Paley matrix"
@@ -13,7 +20,9 @@ preferred-citation:
     - family-names: Lyu
       given-names: Yuwei
   year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25588363
   notes: "Working draft, 22 December 2026"
   license: CC-BY-4.0
-  url: "https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf"
+  url: "https://doi.org/10.5281/zenodo.25588363"
   repository-code: "https://github.com/lyw-ops/paley-sparse-spectral-gaps"

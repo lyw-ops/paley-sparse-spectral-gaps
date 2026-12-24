@@ -2,7 +2,7 @@
 
 [Yuwei Lyu](https://github.com/lyw-ops) · Working draft · 22 December 2026
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Source comparisons](PROVENANCE.md) · [Review notes](REVIEW.md) · [How to cite](#how-to-cite)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Source comparisons](PROVENANCE.md) · [Review notes](REVIEW.md) · [How to cite](#how-to-cite) · [DOI 10.5281/zenodo.25588363](https://doi.org/10.5281/zenodo.25588363)
 
 For sufficiently large primes $p$ congruent to 1 modulo 4, let $U$ be the symmetric Paley conference matrix on the projective line divided by $\sqrt p$. Its spectrum is $\{-1,1\}$. The paper gives two conditional bounds away from both endpoints.
 
@@ -30,17 +30,22 @@ The [22 December manuscript](https://github.com/lyw-ops/paley-sparse-spectral-ga
 
 ## How to cite
 
-Yuwei Lyu. *Sparse spectral gaps for the projective Paley matrix*. Working draft, 22 December 2026.
+Yuwei Lyu. *Sparse spectral gaps for the projective Paley matrix*. Working draft, 22 December 2026. Zenodo. [doi:10.5281/zenodo.25588363](https://doi.org/10.5281/zenodo.25588363).
+
+The DOI identifies this version. The Zenodo record holds the same PDF as [this repository](https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf), byte for byte.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
 ```bibtex
-@unpublished{lyu2026spectral,
+@misc{lyu2026spectral,
   author = {Lyu, Yuwei},
   title = {Sparse spectral gaps for the projective {Paley} matrix},
   year = {2026},
-  note = {Working draft, 22 December},
-  url = {https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf}
+  month = dec,
+  publisher = {Zenodo},
+  note = {Preprint, working draft, 22 December 2026},
+  doi = {10.5281/zenodo.25588363},
+  url = {https://doi.org/10.5281/zenodo.25588363}
 }
 ```
 
