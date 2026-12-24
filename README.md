@@ -1,8 +1,10 @@
 # Sparse spectral gaps for the projective Paley matrix
 
-[Yuwei Lyu](https://github.com/lyw-ops) · Working draft · 22 December 2026
+[Yuwei Lyu](https://github.com/lyw-ops) · Working draft · 22 December 2026 · revised 24 December 2026
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Source comparisons](PROVENANCE.md) · [Review notes](REVIEW.md) · [How to cite](#how-to-cite) · [DOI 10.5281/zenodo.25588363](https://doi.org/10.5281/zenodo.25588363)
+
+**Revision of 24 December 2026.** The [paper](paper/main.pdf) in this repository is a revised draft. It renames four overloaded symbols, adds a notation paragraph, notes the unconditional range $K<\sqrt5/2$ of the fourth trace bound and the extension of the second theorem to complex vectors, and records how close the two multipliers are to the limits of the final inequalities. The two theorems are unchanged, and their proofs change only in notation. The DOI and the citation below identify the version of 22 December 2026. A separate AI review checked the changes and found no mathematical error. Human review is pending.
 
 For sufficiently large primes $p$ congruent to 1 modulo 4, let $U$ be the symmetric Paley conference matrix on the projective line divided by $\sqrt p$. Its spectrum is $\{-1,1\}$. The paper gives two conditional bounds away from both endpoints.
 
@@ -32,7 +34,7 @@ The [22 December manuscript](https://github.com/lyw-ops/paley-sparse-spectral-ga
 
 Yuwei Lyu. *Sparse spectral gaps for the projective Paley matrix*. Working draft, 22 December 2026. Zenodo. [doi:10.5281/zenodo.25588363](https://doi.org/10.5281/zenodo.25588363).
 
-The DOI identifies this version. The Zenodo record holds the same PDF as [this repository](https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf), byte for byte.
+The DOI identifies the version of 22 December 2026. The Zenodo record holds the same PDF as [the reviewed revision `5597394` of this repository](https://github.com/lyw-ops/paley-sparse-spectral-gaps/blob/55973944f35d2193419be754bcc82bf0080ffd59/paper/main.pdf), byte for byte.
 
 [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 

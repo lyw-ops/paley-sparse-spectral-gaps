@@ -8,7 +8,7 @@
 \definecolor{ink}{HTML}{184B64}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
  pdftitle={Sparse spectral gaps for the projective Paley matrix},
- pdfauthor={Yuwei Lyu},pdfsubject={Working draft, 22 December 2026}]{hyperref}
+ pdfauthor={Yuwei Lyu},pdfsubject={Working draft, 24 December 2026}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\color{ink}\textsc{Sparse spectral gaps for the projective Paley matrix}}
@@ -43,7 +43,7 @@
 \medskip
 {\large\href{https://github.com/lyw-ops}{Yuwei Lyu}\par}
 \smallskip
-{\small\color{ink}\textsc{Working draft}\quad 22 December 2026}
+{\small\color{ink}\textsc{Working draft}\quad 24 December 2026}
 \end{center}
 \begin{abstract}
 For primes $p\equiv1\bmod 4$, the normalized projective Paley matrix has
@@ -67,7 +67,7 @@ Write $U=A/t$, $U_S$ for its compression to $S$, and
 $\eng v=v^*Uv$. For example, on $\{\infty,0,1\}$ every off-diagonal
 entry of $U$ equals $1/t$. The constant vector gives eigenvalue $2/t$
 on this triple, and its orthogonal complement gives $-1/t$.
-In general the row sum bound $\norm{U_S}\le(|S|-1)/t$ loses a uniform
+For nonempty $S$ the row sum bound $\norm{U_S}\le(|S|-1)/t$ loses a uniform
 gap already at $|S|\sim t$. Can varying the signs and magnitudes of
 a vector bring its energy close to either extreme just beyond this size?
 
@@ -91,6 +91,20 @@ The second hypothesis permits many tiny coordinates. For example, append
 $p+1-\lfloor t\rfloor$ entries of size $p^{-1}$ to $\lfloor t\rfloor$
 ones. The squared ratio $\norm v_1^2/\norm v_2^2$ is asymptotic to $t$,
 even though every entry is nonzero.
+
+Theorem~\ref{thm:sparse} covers complex vectors because the norm of a
+real symmetric compression is attained at a real eigenvector.
+The hypothesis of Theorem~\ref{thm:l1} need not hold separately for
+the real and imaginary parts of a complex vector. The theorem still
+extends to complex $v$ after a rotation of phase. Write
+$e^{i\phi}v=x_\phi+iy_\phi$ with real $x_\phi,y_\phi$ and put
+$\Delta(x)=\norm x_1^2-1.209t\,\norm x_2^2$. The triangle inequality in
+$\R^2$ gives $\norm{x_\phi}_1^2+\norm{y_\phi}_1^2\le\norm v_1^2$, so
+$\Delta(x_\phi)+\Delta(y_\phi)\le0$. The continuous function
+$\Delta(x_\phi)-\Delta(y_\phi)$ changes sign when $\phi$ increases by
+$\pi/2$, so it vanishes at some $\phi$. There both parts satisfy the
+hypothesis, and $\eng v=\eng{x_\phi}+\eng{y_\phi}$ because $U$ is real
+and symmetric. We prove the theorem for real vectors.
 
 \subsection{Interpretation and comparisons}
 The identity $U^2=I$ follows from the quadratic correlation sum.
@@ -148,23 +162,36 @@ argument adapts Kunisky's clique frame and outlier estimates
 \cite[Lemma 4.2 and Proposition 5.1, p.~27]{K} to signed vectors,
 all four sign cells and a tail of unrestricted size.
 
+\paragraph{Notation.}
+Several letters are local to a section. In Section~\ref{sec:flat},
+$n=|Y|$, $d=(p-1)/2$, and $R,\kappa,N$ are parameters of a polynomial
+space. Section~\ref{sec:levels} introduces the number $n$ of distinct
+limiting products, the number $d$ of positive levels and the length
+$N$ of a random list. Section~\ref{sec:parity} uses these and
+introduces the limiting matrix $B$. In Section~\ref{sec:extra}, $n$ is
+the size of a cell, $R$ is a second moment matrix and $B$ is a set of
+indices. Section~\ref{sec:thin} uses such a set $B$ and introduces the
+essential supremum $D$. The signs $d_i(g)$ and the signed permutation
+$D_g$ of Section~\ref{sec:proj} keep their meaning throughout. The
+weights $d_i$ of Section~\ref{sec:thin} carry no argument $g$.
+
 \section{Flat signs and the fourth trace}\label{sec:flat}
 For a set $X$ let $P_X$ be coordinate projection. The following estimate
 controls where the image of a vector with equal nonzero magnitudes can lie.
 \begin{lem}\label{lem:flat}
 Let $X,Y\subseteq\Omega$, $|X|/t\to x>0$, $|Y|/t\to y>0$, and let $a$
-be any real vector with $|a|=\ind_Y$. For fixed $0<L<1$,
+be any real vector with $|a|=\ind_Y$. For fixed $0<\theta<1$,
 \begin{equation}\label{eq:flat}
- \limsup\frac{\norm{P_XUa}_2^2}{|Y|}\le 1-L+xyL^2.
+ \limsup\frac{\norm{P_XUa}_2^2}{|Y|}\le 1-\theta+xy\theta^2.
 \end{equation}
-For $xy>1/2$ this gives $1-1/(4xy)$ by taking $L=1/(2xy)$.
+For $xy>1/2$ this gives $1-1/(4xy)$ by taking $\theta=1/(2xy)$.
 \end{lem}
 \begin{proof}
 Dropping infinity from $Y$ changes the normalized image by $o(1)$
 in norm since $U$ is an isometry. Dropping its output coordinate costs
 at most $|Y|/t^2$ in normalized squared norm. Work henceforth on the
 affine line. Put $n=|Y|$, $d=(p-1)/2$,
-$R=\lfloor(1-L)n/2\rfloor$, $\kappa=n-1-R$, $N=d+\kappa$.
+$R=\lfloor(1-\theta)n/2\rfloor$, $\kappa=n-1-R$, $N=d+\kappa$.
 For large $p$ we have $1\le R<n$ and $n-1\le N<p$.
 
 Write $s_b=a_b$ on $Y$ and choose arbitrary signs $e_z$ on $X$,
@@ -214,11 +241,11 @@ Now choose $e_z$ to agree with the sign of $\sum_b s_b\chi(z-b)$
 (arbitrary at zero) and set $G_z=|\sum_b s_b\chi(z-b)|/n$.
 Then $2\delta_z=n(1-G_z)-\ind_{z\in Y}$. Uniformly in $z$,
 \[
- r_z(m_z-R+r_z)_+=\tfrac14 n^2(G_z^2-L^2)_++O(n).
+ r_z(m_z-R+r_z)_+=\tfrac14 n^2(G_z^2-\theta^2)_++O(n).
 \]
-Since $R(N-R+1)=(1-L)np/4+O(p)$, division by $np/4$
-gives $(n/p)\sum_{z\in X}(G_z^2-L^2)_+\le1-L+o(1)$.
-Adding $n|X|L^2/p$ gives \eqref{eq:flat}.
+Since $R(N-R+1)=(1-\theta)np/4+O(p)$, division by $np/4$
+gives $(n/p)\sum_{z\in X}(G_z^2-\theta^2)_+\le1-\theta+o(1)$.
+Adding $n|X|\theta^2/p$ gives \eqref{eq:flat}.
 \end{proof}
 
 \begin{prop}[Fourth trace]\label{prop:trace}
@@ -230,13 +257,17 @@ If $|S|/t\to K\ge1$ is finite, then
 \begin{proof}
 For $i\in S$, the vector $a=P_S A\ind_{\{i\}}$ has modulus
 $\ind_{S\setminus\{i\}}$. Apply Lemma~\ref{lem:flat} with $X=S$,
-$Y=S\setminus\{i\}$ and $L=1/(2K^2)$. The resulting estimate holds
+$Y=S\setminus\{i\}$ and $\theta=1/(2K^2)$. The resulting estimate holds
 uniformly in $i$ by choosing a worst column at each prime. Hence
 \[
  \tr(U_S^4)=\sum_{i\in S}\norm{U_S^2\ind_{\{i\}}}_2^2
  \le\frac{|S|(|S|-1)}{p}\left(1-\frac1{4K^2}+o(1)\right).
 \]
 \end{proof}
+Since $\norm{U_S}^4\le\tr(U_S^4)$, Proposition~\ref{prop:trace}
+gives $\limsup\norm{U_S}\le(K^2-1/4)^{1/4}$. This is below one for
+$K<\sqrt5/2$ and uses no incidence estimate.
+
 For $|Y|\sim yt$ with $y\ge1$, Cauchy--Schwarz and $X=Y$ in
 Lemma~\ref{lem:flat} give
 \begin{equation}\label{eq:flatRay}
@@ -246,7 +277,7 @@ This is the projective asymptotic form of \cite[Theorem 9]{L}.
 The trace estimate needs the squared image norm. An inner product
 bound alone would allow two opposite extreme eigenvalues to cancel.
 
-\section{Projectivities and signed matches}
+\section{Projectivities and signed matches}\label{sec:proj}
 Take representatives $v_x=(x,1)^{\mathsf T}$ and
 $v_\infty=(1,0)^{\mathsf T}$. A lift of a projectivity $g$ maps $v_i$
 to $\alpha_i v_{gi}$. Set $d_i(g)=\chi(\alpha_i)$ and
@@ -255,7 +286,7 @@ Taking determinants of pairs gives
 \begin{equation}\label{eq:transport}
  A_{gi,gj}=\epsilon_g d_i(g)d_j(g)A_{ij}.
 \end{equation}
-A new lift changes all $d_i$ by at most a global sign. The signed
+A new lift changes all $d_i(g)$ by at most a global sign. The signed
 permutation $D_g$ with $(D_g u)_{gi}=d_i(g)u_i$ preserves magnitudes
 up to permutation and multiplies energy by $\epsilon_g$. Thus we can
 always reverse the orientation of a negative extreme.
@@ -277,7 +308,7 @@ $Z_g(u,v)=\sum_i d_i(g)u_i v_{gi}$. Then
  \frac{\norm u_2^2\norm v_2^2-\eng u\eng v}{p+1}.
 \end{equation}
 The diagonal terms give the first summand. For $i\ne j$ use
-$d_i d_j=-A_{ij}A_{gi,gj}$ and average over the $p(p+1)$ ordered
+$d_i(g)d_j(g)=-A_{ij}A_{gi,gj}$ and average over the $p(p+1)$ ordered
 image pairs. Symmetry and reality of $A$ give the two Hermitian
 forms, each with factor $t$. In particular the signed sum for $u=v$
 tends to zero in mean square whenever $\norm u_2^2=O(t)$ and the
@@ -387,9 +418,9 @@ many products can occur. Let their number be $n$. Summing
 \begin{equation}\label{eq:count}
  n(3-\Lambda)\le 2\Lambda+2\Lambda^2-\sum_z\pi(\{z\})^2.
 \end{equation}
-Put $L_0=K_0^2=2.002225$. First $n\le12$ since
-$13(3-L_0)>2L_0+2L_0^2$. Then the sum of squares is at least
-$\Lambda^2/12$, and $12(3-L_0)>2L_0+(2-1/12)L_0^2$ gives $n\le11$.
+Put $\Lambda_0=K_0^2=2.002225$. First $n\le12$ since
+$13(3-\Lambda_0)>2\Lambda_0+2\Lambda_0^2$. Then the sum of squares is at least
+$\Lambda^2/12$, and $12(3-\Lambda_0)>2\Lambda_0+(2-1/12)\Lambda_0^2$ gives $n\le11$.
 
 Fixing almost any one positive factor shows that $\nu$ also has finite
 support. Write its distinct levels as $0<u_1<\dots<u_d$ with masses
@@ -400,7 +431,7 @@ The squared error is $o(t)$ by weak convergence applied to the squared
 distance, and the rounding boundaries carry no limiting mass.
 In particular $\sum_i c_i=k$ and $\sum_i c_i u_i^2=1$.
 
-\section{Integer ratios and the parity obstruction}
+\section{Integer ratios and the parity obstruction}\label{sec:parity}
 Let $B$ be a subsequential limit of the matrices of $U$ compressed to
 the orthonormal vectors $a_i/\sqrt{|S_i|}$. It is a real symmetric
 contraction, $|B_{ij}|\le\sqrt{c_i c_j}$, and
@@ -496,7 +527,7 @@ $24c_1c_2c_3c_4$ and always have opposite parity. Consequently
 \[
  24\prod_{i=1}^4 c_i
  \le 2O+4O(\Lambda-O)-6(3-\Lambda)
- \le \frac{(2+4L_0)^2}{16}-6(3-L_0)<0.28.
+ \le \frac{(2+4\Lambda_0)^2}{16}-6(3-\Lambda_0)<0.28.
 \]
 Yet $1/3\le l\le0.415$, and four masses summing to $1+l$ with cap
 $l$ have product at least $l^3(1-2l)$. Indeed no coordinate can
@@ -506,9 +537,9 @@ at an endpoint of the interval, since its derivative changes from
 positive to negative at $3/8$. At both endpoints $24l^3(1-2l)>0.29$.
 The contradiction proves Theorem~\ref{thm:sparse}.
 
-\section{The extra input for effective support}
+\section{The extra input for effective support}\label{sec:extra}
 We now prove Theorem~\ref{thm:l1} independently of the finite-level
-argument. Set $h=\sqrt3/2$. Take the following specialization of
+argument. Set $\varrho=\sqrt3/2$. Take the following specialization of
 Kunisky \cite[Theorem 3.1, p.~19]{K}. For $j\ge1$ choose nonempty
 subsets $Z_i\subseteq\{0,1\}$ and put
 $D_i(x)=\prod_{z\in Z_i}\chi(x-z)$. With $x_{j+1}=x_1$, assume
@@ -525,10 +556,10 @@ $C_a$. We only use $a=2$ and primes $p>3$.
 \subsection{Four cells}
 For $\alpha,\beta\in\{\pm1\}$, let $P$ project onto the points outside
 $\infty,0,1$ with $\chi(x)=\alpha$ and $\chi(x-1)=\beta$.
-Write $X=PUP$ on this cell. For fixed $h<H<1$,
+Write $X=PUP$ on this cell. For fixed $\varrho<\varrho_1<1$,
 \begin{equation}\label{eq:rank}
- \operatorname{rank}\ind_{\{|X|\ge H\}}
- \ll_H p^{1-\arcosh(H/h)/(3\log 3)}.
+ \operatorname{rank}\ind_{\{|X|\ge\varrho_1\}}
+ \ll_{\varrho_1} p^{1-\arcosh(\varrho_1/\varrho)/(3\log 3)}.
 \end{equation}
 We detail the extension of the positive-cell proof in
 \cite[Proposition 5.1, p.~27]{K} because the other signs will vary.
@@ -536,7 +567,7 @@ We detail the extension of the positive-cell proof in
 The cell has size $n=p/4+O(1)$ by quadratic correlation. For even $j$
 and $M=U(4P-I)$,
 \[
- \tr M^j=2\cdot3^{j/2}\sum_{\lambda\in\operatorname{spec}X} T_j(\lambda/h)
+ \tr M^j=2\cdot3^{j/2}\sum_{\lambda\in\operatorname{spec}X} T_j(\lambda/\varrho)
  +p+1-2n,
 \]
 where $T_j$ is the first-kind Chebyshev polynomial.
@@ -558,13 +589,13 @@ columns. Both versions are contractions, so telescoping costs at
 most $8j$ in trace per word. By \eqref{eq:neck}, division by $t^j$
 in the affine trace gives a bound $O(3^j t)$ per word. It follows that
 \[
- \sum_{\lambda\in\operatorname{spec}X}(1+T_j(\lambda/h))
+ \sum_{\lambda\in\operatorname{spec}X}(1+T_j(\lambda/\varrho))
  \ll p+(3\sqrt3)^j t.
 \]
 Each summand is nonnegative. Choose the largest even $j$ at most
 $\log p/(3\log3)$, making the right side $O(p)$.
-For $|\lambda|\ge H$ the summand is at least
-$\tfrac12\exp(j\arcosh(H/h))$, proving \eqref{eq:rank}.
+For $|\lambda|\ge\varrho_1$ the summand is at least
+$\tfrac12\exp(j\arcosh(\varrho_1/\varrho))$, proving \eqref{eq:rank}.
 
 \subsection{Random triples and vectors of unbounded support}
 Fix signs $s_i$ on $\Omega$. Choose an ordered triple $T$ of distinct
@@ -579,7 +610,7 @@ triple. Thus $D_{g_T}P_T D_{g_T}^*$ is one of the four cell projections.
 We claim that for real unit $w$ with $\norm w_1=O(\sqrt t)$ and
 $\norm w_\infty=O(1/\sqrt t)$,
 \begin{equation}\label{eq:frame}
- \E\eng{P_Tw}\le h\E\norm{P_Tw}_2^2+o(1).
+ \E\eng{P_Tw}\le\varrho\,\E\norm{P_Tw}_2^2+o(1).
 \end{equation}
 First take any restriction $v$ of $w$ to at most $\lfloor t\rfloor$
 coordinates. Put $S=B\cup\supp v$, $v_T=D_{g_T}v$ and
@@ -604,11 +635,11 @@ by monotonicity. Letting $p$ grow before $J$ proves the projection
 estimate for the entire vector. Sum over the four exceptional
 projections in \eqref{eq:rank}. They include both tails, so either
 determinant sign is allowed. The complementary spectrum costs at most
-$H\E\norm{P_Tw}_2^2$. Send $H$ down to $h$ to obtain \eqref{eq:frame}.
+$\varrho_1\E\norm{P_Tw}_2^2$. Send $\varrho_1$ down to $\varrho$ to obtain \eqref{eq:frame}.
 By contraction this estimate persists for vectors within $o(1)$ in
 $\ell_2$ of this class, with the same $B$ and signs.
 
-\section{Thinning and agreement}
+\section{Thinning and agreement}\label{sec:thin}
 Suppose Theorem~\ref{thm:l1} fails. Use \eqref{eq:transport} to take
 real unit vectors $w$ with $\eng w\to1$, and put $L=\norm w_1$.
 Since $\eng w\le L^2/t$, pass to $L^2/t\to a\in[1,1.209]$ and set
@@ -686,12 +717,12 @@ Expanding $P_T=I-H_T$ and using the residual uniformly in $T$ gives
 by the entry bound. Compare with \eqref{eq:frame}, use
 $\E q_T^2\le(\sup_T q_T)\E q_T$ and send $\eps$ to zero. We get
 \begin{equation}\label{eq:cell}
- b(1-h)\le\bigl((2-h)D+3(1-D)/2\bigr)\,3(1-D^2)/4.
+ b(1-\varrho)\le\bigl((2-\varrho)D+3(1-D)/2\bigr)\,3(1-D^2)/4.
 \end{equation}
 For $D\le0.935$ the increasing right side of \eqref{eq:thin}
 gives $b<0.827$ by squaring. For $D\ge0.935$ both factors on the
 right of \eqref{eq:cell} decrease, giving $b<0.816$ by
-$0.86602<h<0.86603$ (the bound on $b$ increases with $h$).
+$0.86602<\varrho<0.86603$ (the bound on $b$ increases with $\varrho$).
 Both contradict $b\ge1000/1209>0.827$. This proves
 Theorem~\ref{thm:l1}.
 
@@ -712,6 +743,13 @@ of cross-ratios, so the triple argument supplies no corresponding
 fourfold domination. Neither theorem controls general diffuse vectors
 or proves a bound for the localized Lov\'asz theta problem.
 
+The two multipliers are close to what these inequalities allow.
+The final comparison of Section~\ref{sec:parity} fails at $K_0=1.416$.
+In Section~\ref{sec:thin}, the two necessary inequalities
+\eqref{eq:thin} and \eqref{eq:cell} admit $b=0.8259$ and $D=0.9341$.
+Since $1/0.8259<1.211$, these two inequalities alone cannot give a
+multiplier of $1.211$ or larger.
+
 \paragraph{Status and credit.}
 AI systems contributed mathematical arguments, source comparisons,
 preliminary checks and drafting. Human review is pending. The external
@@ -719,7 +757,7 @@ estimates are used as stated, without independent verification of their
 proofs or formalizations. \textcopyright\ 2026
 \href{https://github.com/lyw-ops}{Yuwei Lyu}.
 The \href{https://github.com/lyw-ops/paley-sparse-spectral-gaps}{project}
-is the intended home of this manuscript and its \LaTeX{} source,
+hosts the manuscript and its \LaTeX{} source,
 licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 
 \clearpage
@@ -750,8 +788,8 @@ order $p$ is at most $0.583\sqrt p$}.
 \bibitem{L}
 Yuwei Lyu.
 \emph{Robust clique bounds and restricted isometry for Paley graphs of prime order}.
-\href{https://github.com/lyw-ops/paley-robust-cliques/blob/a86575eb19cfe3bba0961883b9e2a52864fc076b/paper/main.pdf}{Working draft v0.1.0-rc.2},
-14 December 2026.
+\href{https://doi.org/10.5281/zenodo.25588382}{Working draft v0.1.0-rc.2},
+14 December 2026, doi:10.5281/zenodo.25588382.
 
 \bibitem{O}
 AlyciaBHZ. \emph{Kunisky two-anchor necklace character sums beyond degree four}.

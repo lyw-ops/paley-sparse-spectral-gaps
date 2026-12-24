@@ -24,4 +24,14 @@ check(D**2*(1-D**2/4) < F(827, 1000)**2, "thinning")
 check(((2-h)*D + 3*(1-D)/2)*3*(1-D**2)/4 < F(816, 1000)*(1-h),
       "agreement cell")
 check(F(827, 1000) < F(1000, 1209), "effective support")
+# Limits stated in the last section.
+K1 = F(1416, 1000)
+L1 = K1**2
+check((2+4*L1)**2 / 16 - 6*(3-L1) > 24*(K1-1)**3*(1-2*(K1-1)),
+      "comparison fails at 1.416")
+b, D1, h0 = F(8259, 10000), F(9341, 10000), F(86602, 100000)
+check(b <= D1 and b*b <= D1**2*(1-D1**2/4), "thinning admits 0.8259")
+check(b*(1-h0) <= ((2-h0)*D1 + 3*(1-D1)/2)*3*(1-D1**2)/4,
+      "agreement admits 0.8259")
+check(1/b < F(1211, 1000), "multiplier limit")
 print("Rational comparisons passed.")
